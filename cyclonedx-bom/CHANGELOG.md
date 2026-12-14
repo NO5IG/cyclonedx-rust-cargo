@@ -72,6 +72,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   components and services to the legacy tools list (vendor, name, version,
   hashes, external references), like cyclonedx-go. It used to write `"tools":
   []`.
+- `Bom::validate_version` now validates `formulation`, `annotations` and the
+  root `signature`, and metadata validation now covers `manufacturer` and
+  `lifecycles` (unknown phases are rejected). These sections were never
+  validated.
+- Vulnerability analysis `lastUpdated` is now validated; the check was looking
+  at `firstIssued` instead.
+- Composition aggregate validation now rejects
+  `incomplete_first_party_proprietary_only` before 1.5 and rejects unknown
+  aggregates in 1.6 and 1.7.
+- External reference types are now checked against the spec version, for
+  example `release-notes` needs 1.4, `model-card` 1.5, `rfc-9116` 1.6 and
+  `patent` 1.7.
+- Multi-line component `description` and `copyright`, service `description`,
+  issue `description` and commit `message` no longer fail validation. These
+  are free text: JSON allows any string, and XML normalizes the line breaks
+  rather than rejecting them. The upstream `valid-license-expression-with-
+  text-1.7` example now validates.
+- URLs are now validated as IRI references, as every schema version specifies
+  (`format: iri-reference`), so URLs with non-ASCII characters no longer fail
+  validation.
+- Line-wrapped base64 attachment content (whitespace between characters, as in
+  MIME or PEM) no longer fails validation.
 
 ## 0.9.0 - 2026-11-06
 
