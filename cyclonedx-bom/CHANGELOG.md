@@ -57,6 +57,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `source` and `destination` (1.5 and later). Only `flow` and `classification`
   survived reading, because the legacy classification form was tried first and
   matched every entry.
+- A license choice with both `license` and `expression` is now rejected when
+  parsing JSON. The schema forbids it in every version; it used to be read as
+  the expression, silently dropping the license.
+- A vulnerability affected version with both `version` and `range`, or with
+  neither, is now rejected when parsing JSON instead of silently keeping just
+  one. An `UndefinedVersionRange` no longer leaks an internal
+  `undefinedVersionRange` key into JSON output.
+- Vulnerability rating scores are now stored as `f64`, so scores with more
+  than about seven significant digits are no longer rounded.
+  `Score::from_f64`, `Score::to_f64` and `From<f64>`/`Into<f64>` were added;
+  `Score::from_f32(9.8)` still gives exactly `9.8`.
+- Writing a 1.3 or 1.4 BOM from a 1.5+ `tools` object now converts its
+  components and services to the legacy tools list (vendor, name, version,
+  hashes, external references), like cyclonedx-go. It used to write `"tools":
+  []`.
 
 ## 0.9.0 - 2026-11-06
 
