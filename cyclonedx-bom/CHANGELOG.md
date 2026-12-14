@@ -175,6 +175,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hash algorithms `Streebog-256` and `Streebog-512` (1.7) are now supported.
   They used to fail validation as unknown algorithms. **Breaking:**
   `HashAlgorithm` has new variants.
+- Evidence `confidence` values are now stored as `f64`, so confidences with
+  more than about seven significant digits are no longer rounded, and NaN now
+  fails validation. `ConfidenceScore::from_f64` and `to_f64` were added;
+  `ConfidenceScore::new(0.1)` still gives exactly `0.1`. **Breaking:** the
+  public field of `ConfidenceScore` is now an `OrderedFloat<f64>`.
+- Declarations conformance and confidence scores are now read and written as
+  `f64` too, so they keep full precision.
+- An empty `dependsOn: []` or `provides: []` is now kept when reading and
+  writing JSON instead of being dropped. **Breaking:**
+  `Dependency::dependencies` and `Dependency::provides` are now
+  `Option<Vec<String>>`. XML cannot express an empty list, so there an empty
+  list still reads as `None`.
+- The JSON `$schema` keyword is now kept on `Bom::json_schema` and written
+  back out. A CycloneDX schema URL is updated to the spec version being
+  written (1.4 and 1.5 accept only their own URL), it is left out for 1.3, and
+  any other value is kept for 1.6 and later. **Breaking:** `Bom` has a new
+  public field.
+- A workspace volume with no `mode` is now written without one, instead of
+  gaining `"mode": "filesystem"`. **Breaking:** `Volume::mode` is now
+  `Option<Mode>`.
+- A JSON property with no `value` is now written back without one, instead of
+  gaining `"value": ""`. **Breaking:** `Property::value` is now
+  `Option<NormalizedString>`; `Property::new` still sets it. XML properties
+  are unchanged and always read with a value.
 
 ## 0.9.0 - 2026-11-06
 
