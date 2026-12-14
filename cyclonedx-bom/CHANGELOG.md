@@ -94,6 +94,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   validation.
 - Line-wrapped base64 attachment content (whitespace between characters, as in
   MIME or PEM) no longer fails validation.
+- Component `versionRange` (1.7) is now validated: it cannot be combined with
+  `version`, it requires `isExternal: true`, and it must be 1 to 4096
+  characters long.
+- A BOM `version` of 0 now fails validation for spec version 1.5 and later,
+  whose schemas require a minimum of 1.
+- Vulnerability `rejected` timestamps, `cwes` (which start at 1) and
+  `proofOfConcept` supporting material are now validated.
+- The 1.7 crypto `algorithmFamily` and `ellipticCurve` are now validated
+  against the CycloneDX cryptography registry (`cryptography-
+  defs.schema.json`).
+- An organizational entity `bom-ref` now fails validation before spec version
+  1.5, where the schema does not have it.
+- An affirmation signatory with a signature and also both an organization and
+  an external reference now fails validation, since it matches both arms of
+  the schema's `oneOf`.
+- Validation now reports fields set for a spec version that does not have
+  them, under a `spec_version` entry. That covers root, metadata, component
+  and service fields added in 1.4 through 1.7, for example `citations` (1.7),
+  component `tags` (1.6) or service `trustZone` (1.5). Writing such a BOM
+  leaves those fields out, which used to happen silently.
+- Component `authors` no longer fails validation before spec version 1.6. It
+  is written as the legacy `author` string there, so nothing is lost; flagging
+  it made `cargo cyclonedx` panic in debug builds for spec versions 1.3 to
+  1.5.
 
 ## 0.9.0 - 2026-11-06
 
