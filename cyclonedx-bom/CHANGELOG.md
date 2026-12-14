@@ -118,6 +118,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   is written as the legacy `author` string there, so nothing is lost; flagging
   it made `cargo cyclonedx` panic in debug builds for spec versions 1.3 to
   1.5.
+- Date-times with a lowercase `t` or `z` separator, which RFC 3339 (the JSON
+  schema `date-time` format) allows, now pass validation.
+- A formulation workflow input or output must now have exactly one of
+  `resource`, `parameters` (inputs only), `environmentVars` and `data`, as the
+  schema's `oneOf` requires. JSON with several used to keep the first and
+  silently drop the rest.
+- A 1.7 certificate state or certificate extension that mixes properties of
+  both `oneOf` arms is now rejected when parsing JSON instead of silently
+  losing the second arm's properties.
+- An IKEv2 transform list that mixes references and structured transforms now
+  fails validation; the 1.7 schema allows a list of one or the other.
 
 ## 0.9.0 - 2026-11-06
 
