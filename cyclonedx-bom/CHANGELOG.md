@@ -141,6 +141,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Component evidence identities now support the `omniborId` and `swhid` fields
   added in 1.6. They failed validation, and they (and any other unrecognized
   field) were written back as the literal string `"unknown"`.
+- Components now support `releaseNotes` (1.4 and later), with the new
+  `models::release_notes` types. Release notes were not modeled at all, so
+  they were silently dropped from every component when reading JSON or XML.
+  **Breaking:** `Component` has a new `release_notes` field.
+- Services now support `releaseNotes` (1.4 and later); they were silently
+  dropped. **Breaking:** `Service` has a new `release_notes` field.
+- JSON signatures now keep the JSF signer fields `keyId`, `publicKey`,
+  `certificatePath` and `excludes`. Only `algorithm` and `value` were modeled,
+  so the rest were silently dropped and signatures could no longer be verified
+  after a round trip. **Breaking:** `Signer` has new fields, and there are new
+  `PublicKey` and `KeyType` types.
+- Organizational entities now support `address` (1.6 and later), with a new
+  `PostalAddress` type. It was not modeled, so manufacturer, supplier and
+  other organization addresses were silently dropped. **Breaking:**
+  `OrganizationalEntity` has a new `address` field.
 
 ## 0.9.0 - 2026-11-06
 
